@@ -70,18 +70,18 @@ final class ToDoListViewModelTests: XCTestCase {
         viewModel.add(item: item2)
         
         // When
-        viewModel.applyFilter(at: 0)
+        viewModel.applyFilter(at: ItemFilter.all)
         // Then
-        XCTAssertEqual(viewModel.toDoItems.count, 2)
+        XCTAssertEqual(viewModel.itemsFilteredCount(), 2)
         
         // When
-        viewModel.applyFilter(at: 1)
+        viewModel.applyFilter(at: ItemFilter.done)
         // Then
-        XCTAssertEqual(viewModel.toDoItems.count, 1)
+        XCTAssertEqual(viewModel.itemsFilteredCount(), 1)
         
         // When
-        viewModel.applyFilter(at: 2)
+        viewModel.applyFilter(at: ItemFilter.notDone)
         // Then
-        XCTAssertEqual(viewModel.toDoItems.count, 1)
+        XCTAssertEqual(viewModel.itemsFilteredCount(), 1)
     }
 }

@@ -7,16 +7,30 @@ struct ToDoListView: View {
     @State private var isAddingTodo = false
     
     // New state for filter index
-    @State private var filterIndex = 0
-    
+    @State private var itemFilterSelector: ItemFilter = .all
+        
     var body: some View {
         NavigationView {
             VStack {
                 // Filter selector
                 // TODO: - Add a filter selector which will call the viewModel for updating the displayed data
+                
+                Picker("To-Do List Selector", selection: $itemFilterSelector) {
+                    ForEach(ItemFilter.allCases, id: \.self) { selector in
+                        Text(selector.title)
+                            .tag(selector)
+                    }
+                }
+                .onChange(of: itemFilterSelector) {
+                    viewModel.applyFilter(at: itemFilterSelector)
+                }
+                .onAppear { itemFilterSelector = viewModel.itemFilter }
+                .pickerStyle(.segmented)
+
+                
                 // List of tasks
                 List {
-                    ForEach(viewModel.toDoItems) { item in
+                    ForEach(viewModel.filteredToDoItems) { item in
                         HStack {
                             Button(action: {
                                 viewModel.toggleTodoItemCompletion(item)
@@ -87,10 +101,19 @@ struct ToDoListView: View {
                         .shadow(radius: 5)
                 }
                 .padding()
-
+               
+                Text("Current Selection Value: \(viewModel.itemFilter.rawValue)")
+                    .font(.headline)
+                    .foregroundColor(.gray)
+                
+                Text("Showing \(viewModel.itemFilter.title) items")
+                    .font(.title2)
+                    .bold()
             }
             .navigationBarTitle("To-Do List")
             .navigationBarItems(trailing: EditButton())
+            
+            
         }
     }
 }
