@@ -1,6 +1,7 @@
 @testable import ToDoList
 import Foundation
 
+/// Class to mock ToDoListRepository. In-memory storage (array) used
 final class MockToDoListRepository: ToDoListRepositoryType {
     var mockToDoItems: [ToDoItem]
 

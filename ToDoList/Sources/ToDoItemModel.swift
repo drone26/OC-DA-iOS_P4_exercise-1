@@ -13,7 +13,7 @@ enum ItemFilter: Int, CaseIterable {
     case done = 1
     case notDone = 2
     
-    // title for all cases
+    // title for cases
     var title: String {
         switch self {
         case .all: return "All"

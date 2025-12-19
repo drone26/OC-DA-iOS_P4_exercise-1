@@ -3,29 +3,25 @@ import Combine
 @testable import ToDoList
 
 final class ToDoListViewModelTests: XCTestCase {
-    // MARK: - Properties
-    
+    // Properties
     private var viewModel: ToDoListViewModel!
     private var repository: MockToDoListRepository!
     
-    // MARK: - Setup
-    
+    // Setup test environnement
     override func setUp() {
         super.setUp()
         repository = MockToDoListRepository()
         viewModel = ToDoListViewModel(repository: repository)
     }
     
-    // MARK: - Tear Down
-    
+    // Tear Down test environnement
     override func tearDown() {
         viewModel = nil
         repository = nil
         super.tearDown()
     }
     
-    // MARK: - Tests
-    
+    /// Test to add a Todo item
     func testAddTodoItem() {
         // Given
         let item = ToDoItem(title: "Test Task")
@@ -38,6 +34,7 @@ final class ToDoListViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.toDoItems[0].title == "Test Task")
     }
     
+    /// Test to toogle an item completion status
     func testToggleTodoItemCompletion() {
         // Given
         let item = ToDoItem(title: "Test Task")
@@ -50,6 +47,7 @@ final class ToDoListViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.toDoItems[0].isDone)
     }
     
+    /// Test to remove a todo item
     func testRemoveTodoItem() {
         // Given
         let item = ToDoItem(title: "Test Task")
@@ -62,6 +60,7 @@ final class ToDoListViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.toDoItems.isEmpty)
     }
     
+    /// Test to filter todo items - 3 cases (All, Done, Not done)
     func testFilteredToDoItems() {
         // Given
         let item1 = ToDoItem(title: "Task 1", isDone: true)
