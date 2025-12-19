@@ -1,13 +1,16 @@
 import Foundation
 
+/// interface used for loading and saving todo items to data source
 protocol ToDoListRepositoryType {
     func loadToDoItems() -> [ToDoItem]
     func saveToDoItems(_ toDoItems: [ToDoItem])
 }
 
+/// ToDoListRepository class to define the todo items data repository as file (json format)
 final class ToDoListRepository: ToDoListRepositoryType {
     private let fileURL: URL
-
+    
+    /// init class
     init() {
         // Define a file URL for storing the to-do items in a JSON file
         if let documentsDirectory = FileManager.default.urls(
@@ -19,8 +22,9 @@ final class ToDoListRepository: ToDoListRepositoryType {
             fatalError("Failed to get documents directory.")
         }
     }
-
-    // Load to-do items from the JSON file
+    
+    /// Load to-do items from the JSON file
+    /// - Returns: array of ToDoItem
     func loadToDoItems() -> [ToDoItem] {
         do {
             let data = try Data(contentsOf: fileURL)
@@ -32,8 +36,9 @@ final class ToDoListRepository: ToDoListRepositoryType {
             return []
         }
     }
-
-    // Save to-do items to the JSON file
+    
+    /// Save to-do items to the JSON file
+    /// - Parameter toDoItems: array of ToDoItem
     func saveToDoItems(_ toDoItems: [ToDoItem]) {
         do {
             let encoder = JSONEncoder()

@@ -1,9 +1,14 @@
 import SwiftUI
 
+/// Main view of ToDoList app
 struct ToDoListView: View {
+    // Source of truth of the ToDoList app
     @ObservedObject var viewModel: ToDoListViewModel
+    // Title of a new ToDo item
     @State private var newTodoTitle = ""
+    // Status if new todo title item is empty
     @State private var isShowingAlert = false
+    // Status to show adding button
     @State private var isAddingTodo = false
     
     // New state for filter index
@@ -13,17 +18,17 @@ struct ToDoListView: View {
         NavigationView {
             VStack {
                 // Filter selector
-                // TODO: - Add a filter selector which will call the viewModel for updating the displayed data
-                
                 Picker("To-Do List Selector", selection: $itemFilterSelector) {
                     ForEach(ItemFilter.allCases, id: \.self) { selector in
                         Text(selector.title)
                             .tag(selector)
                     }
                 }
+                // Apply filter to display filtered items in case of the filter selection
                 .onChange(of: itemFilterSelector) {
                     viewModel.applyFilter(at: itemFilterSelector)
                 }
+                // Change picker focus in case of the filter selection
                 .onAppear { itemFilterSelector = viewModel.itemFilter }
                 .pickerStyle(.segmented)
 
@@ -101,19 +106,9 @@ struct ToDoListView: View {
                         .shadow(radius: 5)
                 }
                 .padding()
-               
-                Text("Current Selection Value: \(viewModel.itemFilter.rawValue)")
-                    .font(.headline)
-                    .foregroundColor(.gray)
-                
-                Text("Showing \(viewModel.itemFilter.title) items")
-                    .font(.title2)
-                    .bold()
             }
             .navigationBarTitle("To-Do List")
             .navigationBarItems(trailing: EditButton())
-            
-            
         }
     }
 }
